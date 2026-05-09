@@ -1,0 +1,25 @@
+# ==========================================
+# .gitignore para Projeto Kernel/User-Space
+# ==========================================
+
+# Ignora a pasta de saída (onde ficam os binários finais)
+build/
+
+# Ignora arquivos intermediários do Kbuild (caso rodem na raiz por acidente)
+*.o
+*.ko
+*.mod
+*.mod.c
+*.mod.o
+.*.cmd
+modules.order
+Module.symvers
+
+# Ignora executáveis soltos (caso compilados na raiz)
+interface_app
+
+# Diretórios de IDEs / Editores (VS Code, etc.)
+.vscode/
+.idea/
+*.swp
+*~

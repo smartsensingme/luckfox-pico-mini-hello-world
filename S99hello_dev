@@ -1,0 +1,44 @@
+#!/bin/sh
+# Script de controle do serviço hello_dev para a LuckFox
+
+# Caminhos absolutos na placa
+APP_PATH="/root/hello_luckfox/interface_app"
+MOD_PATH="/root/hello_luckfox/hello_dev.ko"
+PID_FILE="/var/run/hello_app.pid"
+
+case "$1" in
+    start)
+        echo "Iniciando hello_dev daemon..."
+        
+        # 1. Carrega o módulo no kernel (silencia o erro se já estiver carregado)
+        insmod $MOD_PATH 2>/dev/null
+        
+        # 2. Inicia o app em background (-b), cria um arquivo com o PID (-m)
+        start-stop-daemon -S -b -m -p $PID_FILE -x $APP_PATH
+        echo "OK"
+        ;;
+        
+    stop)
+        echo "Parando hello_dev daemon..."
+        
+        # 1. Mata o app lendo o arquivo PID
+        start-stop-daemon -K -p $PID_FILE
+        
+        # 2. Remove o módulo do kernel com segurança
+        rmmod hello_dev 2>/dev/null
+        
+        # 3. Limpa o arquivo PID
+        rm -f $PID_FILE
+        echo "OK"
+        ;;
+        
+    restart)
+        $0 stop
+        sleep 1
+        $0 start
+        ;;
+        
+    *)
+        echo "Uso: $0 {start|stop|restart}"
+        exit 1
+esac
